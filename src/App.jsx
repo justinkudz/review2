@@ -3,8 +3,12 @@ import MarketVisibilityCard from './components/MarketVisibilityCard';
 import TrustMatrix from './components/TrustMatrix';
 import WastedTimeCalculator from './components/WastedTimeCalculator';
 import RevenuePipelineSimulator from './components/RevenuePipelineSimulator';
+import ProcessVisualizer from './components/ProcessVisualizer';
 
 function App() {
+  // #region agent log
+  fetch('http://127.0.0.1:7243/ingest/ddad6086-ab9e-4bbd-b347-60b25f45a75a',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'App.jsx:9',message:'App component mounted',data:{},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'G'})}).catch(()=>{});
+  // #endregion
   return (
     <div className="min-h-screen bg-[#0A0A0A]">
       <div className="max-w-7xl mx-auto px-4 py-8 md:py-12">
@@ -58,8 +62,18 @@ function App() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
+          className="mb-12"
         >
           <RevenuePipelineSimulator />
+        </motion.div>
+
+        {/* Section 5: Process Visualizer */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+        >
+          <ProcessVisualizer />
         </motion.div>
       </div>
     </div>
